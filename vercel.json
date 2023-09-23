@@ -1,0 +1,7 @@
+{
+  "name": "gpda-admin",
+  "github": {
+    "enabled": true
+  },
+  "regions": ["gru1"]
+}
