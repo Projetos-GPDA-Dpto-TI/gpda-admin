@@ -68,8 +68,8 @@ const Users = () => {
             </tr>
           </thead>
           <tbody>
-            {data?.map((item) => (
-              <tr key={item.id} className="bg-gray-800 border-gray-700">
+            {data && data.map((item) => (
+              <tr key={item?.id} className="bg-gray-800 border-gray-700">
                 <td className="px-4 py-4 text-white">
                   {item?.image ? (
                     <Image
@@ -83,20 +83,20 @@ const Users = () => {
                     ``
                   )}
                 </td>
-                <td className="px-4 py-4 text-white">{item.id}</td>
+                <td className="px-4 py-4 text-white">{item?.id}</td>
                 <td className="px-4 py-4 text-white">
-                  {getDate(item.created_at)}
+                  {getDate(item?.created_at)}
                 </td>
-                <td className="px-4 py-4 text-white">{item.name}</td>
-                <td className="px-4 py-4 text-white">{item.email}</td>
-                <td className="px-4 py-4 text-white">{item.phone}</td>
-                <td className="px-4 py-4 text-white">{getRole(item.role)}</td>
+                <td className="px-4 py-4 text-white">{item?.name}</td>
+                <td className="px-4 py-4 text-white">{item?.email}</td>
+                <td className="px-4 py-4 text-white">{item?.phone}</td>
+                <td className="px-4 py-4 text-white">{getRole(item?.role)}</td>
                 <td className="px-4 py-4 text-white">
-                  {item.ban ? `Sim` : `Não`}
+                  {item?.ban ? `Sim` : `Não`}
                 </td>
                 <td className="px-2 py-4 text-right text-white">
                   <div className="flex items-center justify-center space-x-4">
-                    <Link href={`/users/${item.id}`} passHref>
+                    <Link href={`/users/${item?.id}`} passHref>
                       <a className="px-4 py-2 text-sm font-medium text-white bg-gray-800 border border-gray-600 rounded-lg focus:outline-none focus:ring-4 hover:bg-gray-700 hover:border-gray-600 focus:ring-gray-700">
                         Detalhe
                       </a>

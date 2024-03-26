@@ -15,8 +15,6 @@ const Header = () => {
   const navigation = [
     { name: `Home`, href: `/`, slug: `home` },
     { name: `Noticias`, href: `/articles`, slug: `articles` },
-    { name: `Categorias`, href: `/categories`, slug: `categories` },
-    { name: `Produtos`, href: `/products`, slug: `products` },
     { name: `Usuários`, href: `/users`, slug: `users` },
   ];
 
@@ -128,6 +126,7 @@ const Header = () => {
 
       {showMenu && (
         <SideSheet
+          navigation={navigation}
           isOpen={showMenu}
           overlay={true}
           onClose={() => handlerMenu()}

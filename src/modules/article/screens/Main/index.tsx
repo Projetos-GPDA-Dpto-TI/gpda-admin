@@ -206,28 +206,28 @@ const Articles = () => {
           </thead>
           <tbody>
             {data?.map((item) => (
-              <tr key={item.id} className="bg-gray-800 border-gray-700">
-                <td className="px-4 py-4 text-white">{item.slug}</td>
+              <tr key={item?.id} className="bg-gray-800 border-gray-700">
+                <td className="px-4 py-4 text-white">{item?.slug}</td>
                 <td className="px-4 py-4 text-white">
-                  {getDate(item.created_at)}
+                  {getDate(item?.created_at)}
                 </td>
-                <td className="px-4 py-4 text-white">{item.title}</td>
+                <td className="px-4 py-4 text-white">{item?.title}</td>
                 <td className="px-4 py-4 text-white">
-                  {getDate(item.published_at)}
+                  {getDate(item?.published_at)}
                 </td>
                 <td className="px-4 py-4 text-white">
-                  {getArticleSection(item.section)}
+                  {getArticleSection(item?.section)}
                 </td>
                 <td className="px-4 py-4 text-white">{item?.category?.name}</td>
                 <td className="px-4 py-4 text-white">{item?.author?.name}</td>
                 <td className="px-2 py-4 text-right text-white">
                   <div className="flex items-center justify-center space-x-4">
-                    <Link href={`/articles/${item.id}`} passHref>
+                    <Link href={`/articles/${item?.id}`} passHref>
                       <a className="px-4 py-2 text-sm font-medium text-white bg-gray-800 border border-gray-600 rounded-lg focus:outline-none focus:ring-4 hover:bg-gray-700 hover:border-gray-600 focus:ring-gray-700">
                         Editar
                       </a>
                     </Link>
-                    {item.published_at ? (
+                    {item?.published_at ? (
                       <button
                         onClick={() => mutateUnpublish(item.id)}
                         type="button"
@@ -237,7 +237,7 @@ const Articles = () => {
                       </button>
                     ) : (
                       <button
-                        onClick={() => mutatePublish(item.id)}
+                        onClick={() => mutatePublish(item?.id)}
                         type="button"
                         className="px-4 py-2 text-sm font-medium text-white bg-green-600 rounded-lg focus:outline-none focus:ring-4 hover:bg-green-700 focus:ring-green-800"
                       >
@@ -245,7 +245,7 @@ const Articles = () => {
                       </button>
                     )}
                     <button
-                      onClick={() => mutateDelete(item)}
+                      onClick={() => mutateDelete(item as any)}
                       type="button"
                       className="px-4 py-2 text-sm font-medium text-white bg-red-600 rounded-lg focus:outline-none focus:ring-4 hover:bg-red-700 focus:ring-red-900"
                     >

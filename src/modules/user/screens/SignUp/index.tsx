@@ -75,7 +75,6 @@ const SignUp = () => {
               className="h-12 bg-[#1A1F24] text-[#fff] rounded-md border-[#444c56] border-1 pl-2 focus:outline-none focus:opacity-[0.9] hover:opacity-[0.9]"
               id="username"
               type="text"
-              name="username"
               {...register(`username`, { required: `Inform your username.` })}
               required
             />
@@ -91,7 +90,6 @@ const SignUp = () => {
               className="h-12 bg-[#1A1F24] text-[#fff] rounded-md border-[#444c56] border-1 pl-2 focus:outline-none focus:opacity-[0.9] hover:opacity-[0.9]"
               id="email"
               type="email"
-              name="email"
               {...register(`email`, { required: `Inform your email.` })}
               required
             />
@@ -108,7 +106,6 @@ const SignUp = () => {
               className="h-12 bg-[#1A1F24] text-[#fff] rounded-md border-[#444c56] border-1 pl-2 focus:outline-none focus:opacity-[0.9] hover:opacity-[0.9]"
               id="password"
               type="password"
-              name="password"
               {...register(`password`, { required: `Inform your password.` })}
               required
             />
@@ -124,7 +121,6 @@ const SignUp = () => {
               className="h-12 bg-[#1A1F24] text-[#fff] rounded-md border-[#444c56] border-1 pl-2 focus:outline-none focus:opacity-[0.9] hover:opacity-[0.9]"
               id="confirmPassword"
               type="password"
-              name="confirmPassword"
               {...register(`confirmPassword`, {
                 required: `Password is required`,
                 validate: {

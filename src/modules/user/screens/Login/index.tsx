@@ -59,7 +59,6 @@ const Login = () => {
               className="h-12 bg-[#1A1F24] text-[#ffffff] rounded-md border-[#444c56] border-1 pl-2 focus:outline-none focus:opacity-[0.9] hover:opacity-[0.9]"
               id="email"
               type="email"
-              name="email"
               {...register(`email`, {
                 required: `Inform your email.`,
               })}
@@ -76,7 +75,6 @@ const Login = () => {
               className="h-12 bg-[#1A1F24] text-[#fff] rounded-md border-[#444c56] border-1 pl-2 focus:outline-none focus:opacity-[0.9] hover:opacity-[0.9]"
               id="password"
               type="password"
-              name="password"
               {...register(`password`, { required: `Inform your password.` })}
             />
           </div>

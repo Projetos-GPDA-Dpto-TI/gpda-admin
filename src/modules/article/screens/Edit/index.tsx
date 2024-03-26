@@ -16,20 +16,26 @@ const EditArticle = () => {
   const router = useRouter();
   const id = parseInt(router?.query?.id as string, 10);
   const [content, setContent] = useState(``);
-  const [data, setData] = useState(null);
+  const [data, setData] = useState([{ children: [{ text: `` }] }]);
 
   const { data: categories } = useListCategories(2);
 
   const { data: article } = useGetArticle(id, {
     onSuccess: (item) => {
+
       setValue(`title`, item.title);
       setValue(`short_description`, item.short_description);
       setValue(`slug`, item.slug);
       setValue(`section`, item.section);
       setValue(`image`, item.image);
       setValue(`category_id`, item.category_id);
+
+      if (item.data) {
+        setData(JSON.parse(item.data));
+      }
+
+      if (item.content)
       setContent(item.content);
-      setData(JSON.parse(item.data));
     },
   });
 
@@ -53,7 +59,7 @@ const EditArticle = () => {
       tags: ``,
       image: ``,
       section: 1,
-      category_id: null,
+      category_id: undefined,
     },
     mode: `onChange`,
   });
@@ -205,8 +211,8 @@ const EditArticle = () => {
               Selecione categoria...
             </option>
             {categories?.map((category) => (
-              <option key={category.id} value={category.id}>
-                {category.name}
+              <option key={category?.id} value={category?.id}>
+                {category?.name}
               </option>
             ))}
           </select>

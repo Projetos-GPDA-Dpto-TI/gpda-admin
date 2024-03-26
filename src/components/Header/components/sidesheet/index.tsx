@@ -4,16 +4,10 @@ import { createPortal } from "react-dom";
 import { StyledContent, StyledOverlay } from "./styles";
 import { SideSheetProps } from "./types";
 
-const SideSheet = ({ overlay, animationOff, onClose }: SideSheetProps) => {
+const SideSheet = ({ overlay, animationOff, onClose, navigation }: SideSheetProps) => {
   const ulRef = useRef<HTMLUListElement | null>(null);
 
-  const navigation = [
-    { name: `Home`, href: `/`, slug: `home` },
-    { name: `Noticias`, href: `/articles`, slug: `articles` },
-    { name: `Categorias`, href: `/categories`, slug: `categories` },
-    { name: `Produtos`, href: `/products`, slug: `products` },
-    { name: `Usuários`, href: `/users`, slug: `users` },
-  ];
+
 
   useEffect(() => {
     const ulElement = ulRef.current;
