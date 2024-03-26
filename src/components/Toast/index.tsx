@@ -38,7 +38,7 @@ const Toast = () => {
           </ToastDescription>
         </div>
         <ToastAction asChild altText="close message">
-          <Button variant={info?.title}>Close</Button>
+          <Button>Close</Button>
         </ToastAction>
       </StyledToast>
       <ToastViewport positions={info.positions} />
