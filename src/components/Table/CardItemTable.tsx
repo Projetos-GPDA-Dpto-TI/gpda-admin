@@ -6,7 +6,7 @@ const CardItemTable = (props) => {
     <Container>
       {props.title ? <Title>{props.title}</Title> : <></>}
       <Content>
-        {props.img && props.img.length > 0 ? <Image src={props.img} /> : <></>}
+        {props.img && props.img.length > 0 ? <Image src={props.img} alt={'fck'} /> : <></>}
         {props.fields.map((item, idx) => (
           <RowData key={idx}>
             <div>{item.field}:</div>

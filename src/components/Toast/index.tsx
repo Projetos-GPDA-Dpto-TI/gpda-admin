@@ -20,8 +20,6 @@ const Toast = () => {
   return (
     <ToastProvider duration={4000} swipeDirection={info.swipeDirection}>
       <StyledToast
-        // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore
         positions={info.positions}
         open={isToastShow}
         onOpenChange={setIsToastShown}
@@ -40,13 +38,9 @@ const Toast = () => {
           </ToastDescription>
         </div>
         <ToastAction asChild altText="close message">
-          {/* // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore */}
           <Button variant={info?.title}>Close</Button>
         </ToastAction>
       </StyledToast>
-      {/* // eslint-disable-next-line @typescript-eslint/ban-ts-comment
-        // @ts-ignore */}
       <ToastViewport positions={info.positions} />
     </ToastProvider>
   );

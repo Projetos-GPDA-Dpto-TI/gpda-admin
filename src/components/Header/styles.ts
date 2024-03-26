@@ -23,7 +23,6 @@ export const IconButton = styled(`button`, {
 
 export const Container = styled(`div`, {
   backgroundColor: theme.background.primary,
-  borderBottom: `1px solid ${theme.border.primary}`,
   outline: `none`,
   height: `80px`,
 });

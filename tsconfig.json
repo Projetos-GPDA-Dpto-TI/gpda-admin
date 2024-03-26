@@ -1,10 +1,10 @@
 {
   "compilerOptions": {
-    "target": "ES2020",
-    "lib": ["dom", "dom.iterable", "esnext", "ES2020"],
+    "target": "es5",
+    "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
     "skipLibCheck": true,
-    "strict": false,
+    "strict": true,
     "forceConsistentCasingInFileNames": true,
     "noEmit": true,
     "esModuleInterop": true,
@@ -13,6 +13,7 @@
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
+    "noImplicitAny": false,
     "baseUrl": "./src",
     "paths": {
       "@global-layouts/*": ["./layouts/*"],
@@ -34,7 +35,8 @@
       "@user/*": ["./modules/user/*"],
       "@article/*": ["./modules/article/*"],
       "@post/*": ["./modules/post/*"],
-      "@product/*": ["./modules/product/*"]
+      "@product/*": ["./modules/product/*"],
+      "@account/*": ["./modules/account/*"]
     },
     "incremental": true
   },

@@ -14,9 +14,10 @@ module.exports = {
         korataki: [`Korataki-Regular`, `sans-serif`],
       },
       backgroundColor: {
-        background: `#1c2128`,
+        background: `#000`,
         primary: `#0C0F10`,
-        card: `#2d333b`,
+        secondary: `#23252b`,
+        card: `#23252bb3`,
         active: `#2d333b`,
         cardDark: `#1C183D`,
         purpleLight: `#8256d0`,

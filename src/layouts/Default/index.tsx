@@ -9,7 +9,7 @@ type Props = {
 export default function Default({ children }: Props) {
   return (
     <div className="flex w-full">
-      <div className="flex flex-col w-full h-screen bg-background">
+      <div className="flex flex-col w-full h-full min-h-screen bg-background">
         <Header />
         <div className="flex">
           <Content>{children}</Content>

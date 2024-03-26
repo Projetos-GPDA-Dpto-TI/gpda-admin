@@ -1,16 +1,16 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useCurrentUser } from "@services/auth";
 import SideSheet from "./components/sidesheet";
 import { MenuToggle, MenuToggleSpan } from "./components/sidesheet/styles";
-import DropdownHeader from "./DropdownHeader";
-// import DropdownNotification from "./DropdownNotification";
 import { Container } from "./styles";
+import MenuProfile from "./DropdownHeader";
+import Image from "next/image";
+import { ArrowDownS } from "@styled-icons/remix-fill";
+
 
 const Header = () => {
   const router = useRouter();
-  const { data: currentUser } = useCurrentUser();
 
   const navigation = [
     { name: `Home`, href: `/`, slug: `home` },
@@ -22,6 +22,8 @@ const Header = () => {
 
   const [showMenu, setShowMenu] = useState(false);
   const [animationOff, setAnimationOff] = useState<boolean>(false);
+  const [showMenuUser, setShowMenuUser] = useState(false);
+
 
   const handlerMenu = () => {
     if (!showMenu) {
@@ -82,9 +84,43 @@ const Header = () => {
               ))}
             </div>
             <div className="flex w-[20%] items-center justify-end gap-5 mr-4 z-2">
-              {/* <DropdownNotification /> */}
+              <div className="relative flex items-center gap-4 justify-self-end">
+                <div
+                  onClick={() => setShowMenuUser(!showMenuUser)}
+                  className={`flex items-center h-full px-2 aspect-square gap-1 cursor-pointer group ${showMenuUser && "bg-[#141519]"}`}
+                >
+                  <div className="flex items-center justify-center w-10 h-10 rounded-full">
+                    {true ? (
+                      <Image
+                        alt="foto de perfil"
+                        src="/assets/images/gpdaUFABC.jpg"
+                        width={40}
+                        height={40}
+                        className="rounded-full"
+                      />
+                    ) : (
+                      <div className="flex items-center justify-center w-10 h-10 text-white uppercase bg-blue-900 rounded-full">
+                        {/* {user.data?.name?.slice(0, 2) as string} */} C
+                      </div>
+                    )}
+                  </div>
+                  <ArrowDownS
+                    size={20}
+                    className={`duration-200 text-secundary group-hover:translate-y-[2px] text-[#a0a0a0] ${
+                      showMenuUser && "rotate-180"
+                    }`}
+                  />
+                </div>
+              {showMenuUser && (
+                  <MenuProfile
+                    username={'coquizin'}
+                    avatar={"/assets/images/gpdaUFABC.jpg"}
+                    isOpen={showMenuUser}
+                    setShowMenu={setShowMenuUser}
+                  />
+                )}
 
-              <DropdownHeader user={currentUser} />
+            </div>
             </div>
           </div>
         </div>

@@ -35,7 +35,7 @@ export const theme = {
     danger: `#f87171`,
   },
   background: {
-    primary: `#2d333b`,
+    primary: `#23252b`,
     secondary: `#1c2128`,
   },
   boxShadow: {
