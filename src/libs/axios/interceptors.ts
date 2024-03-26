@@ -21,6 +21,10 @@ const onRequest = async (config: AxiosRequestConfig) => {
   const token = readCookie(CookieKey.JwtAuthToken, document.cookie);
   const { headers } = config;
 
+  if (!headers) {
+    return config;
+  }
+
   headers[`X-GPDA`] = `Admin`;
 
   if (token) {
