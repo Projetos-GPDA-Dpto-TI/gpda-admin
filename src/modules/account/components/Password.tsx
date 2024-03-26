@@ -118,6 +118,8 @@ const PasswordMenu = () => {
         if (getPasswordValues().newPassword !== getPasswordValues().rePassword) {
             return 'As senhas não coincidem'
         }
+
+        return 'Use ao menos 6 caracteres'
     }
 
     
