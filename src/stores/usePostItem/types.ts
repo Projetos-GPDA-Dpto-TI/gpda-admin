@@ -2,7 +2,7 @@ import { Post } from "@entities/Post";
 
 export type State = {
   show: boolean;
-  post: Partial<Post>;
-  setPostItem: (post: Partial<Post>) => void;
+  post: Post | null;
+  setPostItem: (post: Post) => void;
   setShowPostItem: (show: boolean) => void;
 };
