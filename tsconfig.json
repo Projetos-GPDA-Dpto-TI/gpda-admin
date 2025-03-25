@@ -1,45 +1,27 @@
 {
   "compilerOptions": {
-    "target": "es5",
     "lib": ["dom", "dom.iterable", "esnext"],
     "allowJs": true,
+    "target": "ES6",
     "skipLibCheck": true,
     "strict": true,
-    "forceConsistentCasingInFileNames": true,
     "noEmit": true,
     "esModuleInterop": true,
     "module": "esnext",
-    "moduleResolution": "node",
+    "moduleResolution": "bundler",
     "resolveJsonModule": true,
     "isolatedModules": true,
     "jsx": "preserve",
-    "noImplicitAny": false,
-    "baseUrl": "./src",
+    "incremental": true,
+    "plugins": [
+      {
+        "name": "next"
+      }
+    ],
     "paths": {
-      "@global-layouts/*": ["./layouts/*"],
-      "@global-components/*": ["./components/*"],
-      "@global-utils/*": ["./utils/*"],
-      "@global-hooks/*": ["./hooks/*"],
-      "@global-stores/*": ["./stores/*"],
-      "@global-libs/*": ["./libs/*"],
-      "@pages/*": ["./pages/*"],
-      "@entities/*": ["./entities/*"],
-      "@services/*": ["./services/*"],
-      "@services": ["./services"],
-      "@styles": ["./styles"],
-      "@styles/*": ["./styles/*"],
-      "@configs/*": ["./configs/*"],
-      "@home/*": ["./modules/home/*"],
-      "@assets/*": ["../public/assets/*"],
-      "@fonts/*": ["../public/fonts/*"],
-      "@user/*": ["./modules/user/*"],
-      "@article/*": ["./modules/article/*"],
-      "@post/*": ["./modules/post/*"],
-      "@product/*": ["./modules/product/*"],
-      "@account/*": ["./modules/account/*"]
-    },
-    "incremental": true
+      "@/*": ["./*"]
+    }
   },
-  "exclude": ["node_modules"],
-  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", "src/*"]
+  "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+  "exclude": ["node_modules"]
 }

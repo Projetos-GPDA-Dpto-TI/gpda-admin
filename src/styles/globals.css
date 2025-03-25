@@ -1,8 +1,0 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-@font-face {
-  font-family: "Korataki-Regular";
-  src: url("/fonts/korataki/Korataki-Regular.ttf");
-}
